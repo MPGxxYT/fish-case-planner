@@ -6,6 +6,8 @@ import { toSavedCase, readSavedCase } from "./case/savedCase.js";
 import { autoGenerateCase } from "./utils/autoGenerate.js";
 import { dropToEdit } from "./case/drop.js";
 import { colorClashes, indexProducts, productsInCase as placedIds } from "./case/queries.js";
+import { PROGRESS_KEY } from "./case/built.js";
+import { saveData } from "./utils/helpers.js";
 import { useLocalStorage } from "./hooks/useLocalStorage.js";
 import { useLayout } from "./hooks/useLayout.js";
 import { useProductCatalog } from "./hooks/useProductCatalog.js";
@@ -193,6 +195,7 @@ export default function App() {
     const { case: saved, error } = readSavedCase(c);
     if (error) { showToast(`Couldn't load "${c.name}": ${error}`); return; }
     replaceLayout(saved.pans, saved.caseWidth, saved.dividers);
+    saveData(PROGRESS_KEY, {}); // a loaded case is a new build
     setShowSaved(false);
     showToast(`Loaded "${saved.name}"`);
   };

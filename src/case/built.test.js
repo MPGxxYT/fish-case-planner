@@ -1,33 +1,42 @@
 import { describe, it, expect } from "vitest";
-import { NO_PROGRESS, builtPans, toggleBuilt, nextPan } from "./built.js";
+import { builtPans, toggleBuilt, nextPan } from "./built.js";
 import { applyEdit } from "./layout.js";
 
 const pan = (id) => ({ id, width: 6, depth: "full", panType: "shallow", slots: { 0: null } });
 const layout = { pans: [pan("a"), pan("b"), pan("c")], caseWidth: 81, dividers: [] };
+const mark = (...ids) => ids.reduce((progress, id) => toggleBuilt(progress, layout.pans, id), {});
+const builtAfter = (progress, edit) => [...builtPans(progress, applyEdit(layout, edit).pans)];
 
 describe("build progress", () => {
   it("starts with nothing built", () => {
-    expect(builtPans(NO_PROGRESS, layout).size).toBe(0);
-    expect(builtPans(undefined, layout).size).toBe(0);
+    expect(builtPans({}, layout.pans).size).toBe(0);
   });
 
   it("marks and unmarks a pan", () => {
-    const marked = toggleBuilt(NO_PROGRESS, layout, "a");
-    expect([...builtPans(marked, layout)]).toEqual(["a"]);
-    expect(builtPans(toggleBuilt(marked, layout, "a"), layout).size).toBe(0);
+    expect([...builtPans(mark("a"), layout.pans)]).toEqual(["a"]);
+    expect(builtPans(mark("a", "a"), layout.pans).size).toBe(0);
   });
 
-  it("resets when the layout changes and returns when the change is undone", () => {
-    const marked = toggleBuilt(NO_PROGRESS, layout, "a");
-    const edited = applyEdit(layout, { type: "assignProduct", panId: "b", slot: 0, productId: "cod" });
-    expect(builtPans(marked, edited).size).toBe(0);
-    expect(builtPans(marked, layout).size).toBe(1);
+  it("unmarks only the pan that changed, until the change is undone", () => {
+    const progress = mark("a", "b");
+    expect(builtAfter(progress, { type: "assignProduct", panId: "b", slot: 0, productId: "cod" })).toEqual(["a"]);
+    expect([...builtPans(progress, layout.pans)]).toEqual(["a", "b"]);
   });
 
-  it("drops old marks when marking on a changed layout", () => {
-    const marked = toggleBuilt(NO_PROGRESS, layout, "a");
-    const edited = applyEdit(layout, { type: "removePan", panId: "c" });
-    expect([...builtPans(toggleBuilt(marked, edited, "b"), edited)]).toEqual(["b"]);
+  it("keeps marks when pans are added, removed or moved around them", () => {
+    const progress = mark("a", "b");
+    expect(builtAfter(progress, { type: "addPan", width: 3, depth: "full", panType: "deep" })).toEqual(["a", "b"]);
+    expect(builtAfter(progress, { type: "removePan", panId: "a" })).toEqual(["b"]);
+    expect(builtAfter(progress, { type: "reorderPan", panId: "c", targetPanId: "a", side: "left" })).toEqual(["a", "b"]);
+  });
+
+  it("can mark a changed pan again", () => {
+    const { pans } = applyEdit(layout, { type: "setPanType", panId: "a", panType: "deep" });
+    expect([...builtPans(toggleBuilt(mark("a"), pans, "a"), pans)]).toEqual(["a"]);
+  });
+
+  it("forgets pans that have left the case", () => {
+    expect(Object.keys(toggleBuilt(mark("a"), layout.pans.slice(1), "b"))).toEqual(["b"]);
   });
 });
 

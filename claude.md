@@ -167,7 +167,7 @@ Mouse drag, touch drag and tap-to-place all describe a drop as (source, target) 
 ### Light View
 - "View" opens the Layout as a bright, full-screen build list (`src/components/LightView.jsx`) for use at the case; "Edit" or the browser's Back returns to the editor
 - Pans run top to bottom from the left end of the case, with each Pan's Slots across the row (customer side on the left)
-- Tapping a Pan marks it built and highlights the next one. Marks are kept in localStorage by `src/case/built.js`, never in the Layout, and reset when the Layout changes
+- Tapping a Pan marks it built and highlights the next one. Marks are kept in localStorage by `src/case/built.js`, never in the Layout. Changing a Pan clears only its own mark; loading a case clears them all
 - Keeps the screen on where the browser allows it
 
 ### Save / Load / Share / Print

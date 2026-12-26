@@ -3,7 +3,7 @@ import { DFONT } from "../utils/constants.js";
 import { getDepthSlots, getSlotLabel } from "../utils/helpers.js";
 import { usedWidth as sumWidth } from "../case/layout.js";
 import { indexProducts } from "../case/queries.js";
-import { NO_PROGRESS, builtPans, toggleBuilt, nextPan } from "../case/built.js";
+import { PROGRESS_KEY, builtPans, toggleBuilt, nextPan } from "../case/built.js";
 import { useLocalStorage } from "../hooks/useLocalStorage.js";
 import { useWakeLock } from "../hooks/useWakeLock.js";
 
@@ -28,8 +28,8 @@ const typeName = (t) => (t === "deep" ? "Deep" : "Shallow");
 // Tapping a Pan marks it built, which never changes the Layout.
 export default function LightView({ layout, products, onClose }) {
   const { pans, caseWidth } = layout;
-  const [progress, setProgress] = useLocalStorage("fcp3_built", NO_PROGRESS);
-  const built = builtPans(progress, layout);
+  const [progress, setProgress] = useLocalStorage(PROGRESS_KEY, {});
+  const built = builtPans(progress, pans);
   const next = nextPan(pans, built);
   const dividers = new Set(layout.dividers);
   const productById = indexProducts(products);
@@ -102,7 +102,7 @@ export default function LightView({ layout, products, onClose }) {
                     <button
                       type="button" aria-pressed={isBuilt}
                       aria-label={`${isNext ? "Next to build: pan" : "Pan"} ${i + 1}, ${pan.width} wide${isSplit ? "" : `, ${pan.panType}`}: ${contents}`}
-                      onClick={() => setProgress((p) => toggleBuilt(p, layout, pan.id))}
+                      onClick={() => setProgress((p) => toggleBuilt(p, pans, pan.id))}
                       style={{
                         display: "flex", width: "100%", minHeight: 40 + pan.width * 6, padding: 0, textAlign: "left",
                         border: "none", borderBottom: `1px solid ${L.line}`, background: L.bg, color: ink, fontFamily: DFONT, cursor: "pointer",
@@ -145,7 +145,7 @@ export default function LightView({ layout, products, onClose }) {
               <div style={{ padding: "16px 12px 32px" }}>
                 <button
                   type="button"
-                  onClick={() => { setProgress(NO_PROGRESS); window.scrollTo(0, 0); }}
+                  onClick={() => { setProgress({}); window.scrollTo(0, 0); }}
                   style={{ minHeight: 48, padding: "0 20px", borderRadius: 8, border: `2px solid ${L.line}`, background: L.bg, color: L.text, fontSize: 16, fontWeight: 600, fontFamily: DFONT, cursor: "pointer" }}
                 >Unmark all pans</button>
               </div>
