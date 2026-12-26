@@ -5,3 +5,5 @@ dist
 .env.*.local
 data/
 supabase-export.json
+PRODUCT.md
+.impeccable/

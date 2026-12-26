@@ -96,7 +96,7 @@ export default function LightView({ layout, products, onClose }) {
                   slot, product: productById.get(pan.slots[slot]), type: pan.slotTypes?.[slot] ?? pan.panType,
                 }));
                 const contents = slots.map(({ slot, product, type }) =>
-                  `${getSlotLabel(pan.depth, slot)} ${product?.name ?? "empty"}${isSplit ? ` ${type}` : ""}`.trim()).join(", ");
+                  `${getSlotLabel(pan.depth, slot)} ${product ? `${product.name} ${product.plu}`.trim() : "empty"}${isSplit ? ` ${type}` : ""}`.trim()).join(", ");
                 return (
                   <li key={pan.id} ref={isNext ? nextRef : null}>
                     <button
@@ -131,6 +131,8 @@ export default function LightView({ layout, products, onClose }) {
                           <span style={{ fontSize: slots.length === 3 ? "clamp(14px, 4.4vw, 20px)" : "clamp(16px, 5vw, 20px)", lineHeight: 1.15, fontWeight: product ? 700 : 500, color: product ? ink : L.textMuted }}>
                             {product?.name ?? "Empty"}
                           </span>
+                          {/* The PLU tells apart variants with near-identical names */}
+                          {product?.plu && <span style={{ marginTop: 2, fontSize: 16, lineHeight: 1.2, fontWeight: 500, fontVariantNumeric: "tabular-nums", color: ink }}>{product.plu}</span>}
                           {isSplit && <span style={{ marginTop: 2, fontSize: 14, fontWeight: 600, color: L.textMuted }}>{typeName(type)}</span>}
                         </span>
                       ))}
