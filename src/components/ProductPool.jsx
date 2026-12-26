@@ -135,6 +135,7 @@ export default function ProductPool({ products, filters, setFilters, startTouchD
         overflowY: "auto",
         display: "grid",
         gridTemplateColumns: isMobile ? "repeat(4, 1fr)" : "repeat(auto-fill, minmax(160px, 1fr))",
+        gridAutoRows: "max-content",
         gap: 4,
         alignContent: "start",
       }}>
@@ -160,9 +161,10 @@ export default function ProductPool({ products, filters, setFilters, startTouchD
               >
                 <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 3, borderRadius: "6px 0 0 6px", background: color?.bg ?? "#888" }} />
                 <div style={{ paddingLeft: 6, paddingRight: 6 }}>
-                  <div style={{ fontSize: 11, fontWeight: 700, color: isSelected ? T.accent : T.text, lineHeight: 1.25, wordBreak: "break-word" }}>
+                  <div style={{ fontSize: 12, fontWeight: 700, color: isSelected ? T.accent : T.text, lineHeight: 1.2, overflowWrap: "break-word" }}>
                     {p.name}
                   </div>
+                  <div style={{ fontSize: 11, color: T.textMuted, fontFamily: FONT, marginTop: 1 }}>{p.plu}</div>
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: 3, paddingLeft: 6, marginTop: "auto" }}>
                   <span style={{ fontSize: 9, fontFamily: FONT, fontWeight: 700, color: p.demand >= 7 ? T.success : p.demand >= 4 ? T.warning : T.danger }}>D:{p.demand}</span>
