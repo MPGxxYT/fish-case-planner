@@ -6,3 +6,4 @@ dist
 data/
 supabase-export.json
 PRODUCT.md
+.impeccable/
