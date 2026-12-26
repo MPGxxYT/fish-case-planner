@@ -306,7 +306,7 @@ export default function App() {
 
         {colorWarnings.length > 0 && (
           <div style={{ padding: "6px 10px", borderRadius: 6, background: T.warning + "12", border: `1px solid ${T.warning}22` }}>
-            {colorWarnings.map((w, i) => <div key={i} style={{ fontSize: 10, color: T.warning }}>⚠ {w}</div>)}
+            {colorWarnings.map((w, i) => <div key={i} style={{ fontSize: 13, lineHeight: 1.4, color: T.warning }}>⚠ {w}</div>)}
           </div>
         )}
 

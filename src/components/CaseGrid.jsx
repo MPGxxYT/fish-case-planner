@@ -141,9 +141,10 @@ export default function CaseGrid({ pans, products, caseWidth, onDrop, onOpenPanS
 
   const usedWidth = sumWidth(pans);
   const remainingWidth = caseWidth - usedWidth;
-  // On mobile, enforce a minimum pixel size per unit so the case scrolls rather than shrinks
-  const minUnit = isMobile ? 8 : 3;
-  const unitSize = Math.max(minUnit, (containerWidth - 2) / Math.max(caseWidth, usedWidth));
+  // The case scrolls rather than shrinks past the size where a 6-wide Pan fits
+  // the longest word in a Product name ("Steelhead") without breaking it.
+  const MIN_UNIT = 11;
+  const unitSize = Math.max(MIN_UNIT, (containerWidth - 2) / Math.max(caseWidth, usedWidth));
   const summary = useMemo(() => getPanSummary(pans), [pans]);
   const overflows = view.scrollWidth > view.clientWidth + 1;
   const sideLabel = { fontSize: 11, color: T.textMuted, fontFamily: FONT, textTransform: "uppercase", letterSpacing: 1 };
@@ -159,7 +160,7 @@ export default function CaseGrid({ pans, products, caseWidth, onDrop, onOpenPanS
       )}
       <div style={{ display: "flex", alignItems: "stretch", gap: 0 }}>
         <div style={edgeLabel}>
-          <span style={{ fontSize: isMobile ? 12 : 14, fontWeight: 700, color: T.textDim, fontFamily: FONT }}>L</span>
+          <span style={{ fontSize: isMobile ? 12 : 14, fontWeight: 700, color: T.textMuted, fontFamily: FONT }}>L</span>
         </div>
 
         {/* Case container */}
@@ -249,7 +250,7 @@ export default function CaseGrid({ pans, products, caseWidth, onDrop, onOpenPanS
                       setHoverInsertIdx(null);
                     }}
                   >
-                    <span style={{ fontSize: 10, color: T.textDim, fontFamily: FONT }}>{remainingWidth} empty</span>
+                    <span style={{ fontSize: 11, color: T.textMuted, fontFamily: FONT }}>{remainingWidth} empty</span>
                   </div>
                 )}
               </>
@@ -267,11 +268,11 @@ export default function CaseGrid({ pans, products, caseWidth, onDrop, onOpenPanS
                 style={{
                   position: "absolute", left: 0, top: "50%", transform: "translateY(-50%)",
                   display: "flex", alignItems: "center", gap: 4,
-                  fontSize: isMobile ? 12 : 9, padding: "3px 8px", minHeight: isMobile ? 44 : undefined, borderRadius: 5, cursor: "pointer",
+                  fontSize: isMobile ? 12 : 11, padding: "3px 8px", minHeight: isMobile ? 44 : undefined, borderRadius: 5, cursor: "pointer",
                   fontFamily: FONT, fontWeight: 700, letterSpacing: 0.3,
                   border: `1px solid ${dividerEditMode ? T.accent : T.border}`,
                   background: dividerEditMode ? T.accent : T.surfaceAlt,
-                  color: dividerEditMode ? T.bg : T.textDim,
+                  color: dividerEditMode ? T.bg : T.textMuted,
                 }}
               >╫ {dividerEditMode ? "Done" : "Dividers"}</button>
             )}
@@ -284,7 +285,7 @@ export default function CaseGrid({ pans, products, caseWidth, onDrop, onOpenPanS
         </div>
 
         <div style={edgeLabel}>
-          <span style={{ fontSize: isMobile ? 12 : 14, fontWeight: 700, color: T.textDim, fontFamily: FONT }}>R</span>
+          <span style={{ fontSize: isMobile ? 12 : 14, fontWeight: 700, color: T.textMuted, fontFamily: FONT }}>R</span>
         </div>
       </div>
 

@@ -43,13 +43,13 @@ export default function PanColumn({ pan, position, products, onDrop, unitSize, o
           }}
         >
           <span style={{ fontSize: 16, fontWeight: 800, color: T.accent, fontFamily: FONT }}>{pan.width}</span>
-          {isSplit && <span style={{ fontSize: 9, color: T.textDim, fontFamily: FONT }}>{pan.depth === "half" ? "½" : "⅓"}</span>}
+          {isSplit && <span style={{ fontSize: 12, color: T.textMuted, fontFamily: FONT }}>{pan.depth === "half" ? "½" : "⅓"}</span>}
           {/* Deep/shallow shows here for full pans; split pans show it per slot */}
           {!isSplit && (
             <span
               aria-hidden="true"
               style={{
-                fontSize: 10, padding: "1px 4px", borderRadius: 2, fontFamily: FONT, textTransform: "uppercase",
+                fontSize: 11, padding: "1px 4px", borderRadius: 2, fontFamily: FONT, textTransform: "uppercase",
                 background: pan.panType === "deep" ? "#3b82f622" : "#f59e0b22",
                 color: pan.panType === "deep" ? "#60a5fa" : "#fbbf24",
               }}
