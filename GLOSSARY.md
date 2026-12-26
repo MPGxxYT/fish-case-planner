@@ -25,6 +25,10 @@ A marker placed in the gap after a Pan (or at the start of the Case) to separate
 The Case currently being edited: its Pans in order, its Case width and its Dividers. Undo and redo step through Layouts.
 _Avoid_: Current case, board
 
+**Built**:
+A mark on a Pan showing it has been placed in the physical Case. Kept beside the Layout, not in it.
+_Avoid_: Done, complete
+
 **Saved Case**:
 A named copy of a Layout kept for loading later.
 _Avoid_: Template, save
