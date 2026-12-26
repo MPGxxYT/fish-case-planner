@@ -22,6 +22,7 @@ import CaseGrid from "./components/CaseGrid.jsx";
 import SlotPickerModal from "./components/SlotPickerModal.jsx";
 import ProductManagerModal from "./components/ProductManagerModal.jsx";
 import PanSheet from "./components/PanSheet.jsx";
+import LightView from "./components/LightView.jsx";
 
 export default function App() {
   const catalog = useProductCatalog();
@@ -36,6 +37,7 @@ export default function App() {
   const [showProductManager, setShowProductManager] = useState(false);
   const [showAutoGen, setShowAutoGen] = useState(false);
   const [showPrint, setShowPrint] = useState(false);
+  const [showLightView, setShowLightView] = useState(false);
   const [showSaved, setShowSaved] = useState(false); // false, or the tab to open: "local" | "public"
   const [addPanOpen, setAddPanOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -68,6 +70,18 @@ export default function App() {
     }
   }, [layout]);
   const undoFromToast = () => { undo(); setToast(null); };
+
+  // The light view fills the screen, so it gets a history entry: a phone's Back
+  // returns to the editor instead of closing the app.
+  useEffect(() => {
+    const onPop = (e) => setShowLightView(!!e.state?.lightView);
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+  const openLightView = () => {
+    window.history.pushState({ lightView: true }, "");
+    setShowLightView(true);
+  };
 
   const refreshProducts = () => {
     if (catalog.refreshing) return;
@@ -219,6 +233,8 @@ export default function App() {
   const poolStartTouchDrag = (e, dragInfo, sourceEl, opts) => { setDrawerOpen(false); startTouchDrag(e, dragInfo, sourceEl, opts); };
   const poolProps = { products, filters, setFilters, startTouchDrag: poolStartTouchDrag, isMobile, selectedProductId, onSelectProduct: handleSelectProduct, productsInCase };
 
+  if (showLightView) return <LightView layout={layout} products={products} onClose={() => window.history.back()} />;
+
   return (
     <div style={{ minHeight: "100vh", background: T.bg, color: T.text, fontFamily: DFONT }}>
       <header style={{ padding: isMobile ? "6px 12px" : "10px 16px", background: T.surface, borderBottom: `1px solid ${T.border}`, display: "flex", alignItems: "center", gap: isMobile ? 6 : 10 }}>
@@ -227,6 +243,7 @@ export default function App() {
           <h1 style={{ margin: 0, fontSize: isMobile ? 15 : 16, whiteSpace: "nowrap", fontWeight: 800, fontFamily: DFONT, background: `linear-gradient(135deg,${T.accent},#818cf8)`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Case Planner</h1>
         </div>
         <div style={{ flex: 1 }} />
+        {!isMobile && <button style={S.hb} onClick={openLightView}>View</button>}
         <button style={{ ...S.hb, ...tap }} onClick={() => setShowAutoGen(true)}>⚡ Auto</button>
         <button style={{ ...S.hb, ...tap }} onClick={() => setShowSaved("local")}>📁 Saved</button>
         <button style={{ ...S.hb, ...tap }} onClick={() => setShowPrint(true)}>🖨 Print</button>
@@ -264,6 +281,8 @@ export default function App() {
               + Add pan {addPanOpen ? "▲" : "▼"}
             </button>
           )}
+          {/* The phone header has no room for a fourth button */}
+          {isMobile && <button style={{ ...S.ch, ...tap }} onClick={openLightView}>View</button>}
           {/* On phones Undo/Redo live in the bottom bar, within thumb reach */}
           {!isMobile && <button style={{ ...S.ch, opacity: canUndo ? 1 : 0.35 }} disabled={!canUndo} onClick={undo}>↩ Undo</button>}
           {!isMobile && <button style={{ ...S.ch, opacity: canRedo ? 1 : 0.35 }} disabled={!canRedo} onClick={redo}>↪ Redo</button>}

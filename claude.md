@@ -164,6 +164,12 @@ Mouse drag, touch drag and tap-to-place all describe a drop as (source, target) 
 - Product names are auto-converted to Proper Case on save
 - Deep/shallow toggleable by clicking the badge on each pan header
 
+### Light View
+- "View" opens the Layout as a bright, full-screen build list (`src/components/LightView.jsx`) for use at the case; "Edit" or the browser's Back returns to the editor
+- Pans run top to bottom from the left end of the case, with each Pan's Slots across the row (customer side on the left)
+- Tapping a Pan marks it built and highlights the next one. Marks are kept in localStorage by `src/case/built.js`, never in the Layout, and reset when the Layout changes
+- Keeps the screen on where the browser allows it
+
 ### Save / Load / Share / Print
 - Cases can be saved locally with a name and loaded back (replaces current layout)
 - Cases can be exported to and imported from `.fishcase` files (`src/utils/caseFile.js`), which carry the products they use
@@ -204,6 +210,7 @@ src/
     queries.js           # Case queries and the Color clash rule
     drop.js              # Drop rule table for mouse, touch and tap-to-place
     savedCase.js         # Saved Case record and readSavedCase
+    built.js             # Which Pans are marked built in the light view
   products/
     catalog.js           # Pure Product list operations and normalizeProduct
   components/
@@ -218,6 +225,7 @@ src/
     AutoGenModal.jsx     # Auto-generate configuration
     CasePreview.jsx      # Small read-only case drawing
     PrintView.jsx        # Print-friendly case view
+    LightView.jsx        # Bright build list for use at the case
     SavedCasesModal.jsx  # Local, file and published cases
     ConfirmDialog.jsx    # Reusable confirmation modal
   hooks/
@@ -227,6 +235,7 @@ src/
     useTouchDrag.js      # Touch drag and tap-to-place
     useLocalStorage.js   # localStorage persistence hook
     useIsMobile.js       # Phone / orientation detection
+    useWakeLock.js       # Keeps the screen on
   lib/
     api.js               # Fetch wrappers for /api
   utils/
