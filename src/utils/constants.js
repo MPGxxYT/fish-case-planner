@@ -4,10 +4,11 @@ export const DEPTH_UNITS = { full: 12, half: 6, third: 4 };
 export const CASE_DEPTH = 12;
 export const DEFAULT_CASE_WIDTH = 81;
 
+// text is for names on the dark case; plain red is too dark to read there
 export const PRODUCT_COLORS = {
-  warm: { bg: "#f97316", label: "Warm" },
-  cool: { bg: "#9ca3af", label: "Cool" },
-  red: { bg: "#dc2626", label: "Red" },
+  warm: { bg: "#f97316", text: "#f97316", label: "Warm" },
+  cool: { bg: "#9ca3af", text: "#9ca3af", label: "Cool" },
+  red: { bg: "#dc2626", text: "#f87171", label: "Red" },
 };
 
 export const COOK_TYPES = ["Raw", "Cooked", "Unassigned"];

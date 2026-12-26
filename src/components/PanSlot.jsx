@@ -50,7 +50,7 @@ export default function PanSlot({ pan, slotIdx, products, onDrop, totalDepthSlot
       }}
       style={{
         width: "100%", height: `${slotH}%`,
-        background: dOver ? T.accentDim + "66" : color ? color.bg + "2b" : isPlaceMode ? T.accentDim + "15" : T.surfaceAlt,
+        background: dOver ? T.accentDim + "66" : color ? color.bg + "18" : isPlaceMode ? T.accentDim + "15" : T.surfaceAlt,
         borderBottom: slotIdx < totalDepthSlots - 1 ? `1px dashed ${T.borderLight}` : "none",
         outline: isPlaceMode ? `1px dashed ${T.accent}55` : "none",
         outlineOffset: -1,
@@ -71,7 +71,7 @@ export default function PanSlot({ pan, slotIdx, products, onDrop, totalDepthSlot
           textAlign: "center", padding: `${isSplit ? 14 : 0}px 1px ${isSplit ? 14 : 0}px 4px`, maxHeight: "100%", overflow: "hidden",
           ...(isNarrow && { writingMode: "vertical-lr", padding: isSplit ? "14px 0 14px 3px" : "6px 0 6px 3px" }),
         }}>
-          <div style={{ fontSize: 12, fontWeight: 700, color: T.text, fontFamily: DFONT, lineHeight: 1.15, overflowWrap: "break-word" }}>{product.name}</div>
+          <div style={{ fontSize: 12, fontWeight: 700, color: color.text, fontFamily: DFONT, lineHeight: 1.15, overflowWrap: "break-word" }}>{product.name}</div>
           {product.plu && !(isNarrow && isSplit) && <div style={{ fontSize: 11, color: T.textMuted, fontFamily: FONT, lineHeight: 1.2 }}>{product.plu}</div>}
         </div>
       ) : (
